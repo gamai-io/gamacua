@@ -1,0 +1,78 @@
+{
+ "summary": {
+  "node": "contabo",
+  "steps": 11,
+  "ok_steps": 5,
+  "changed_steps": 6,
+  "receipts": 3,
+  "receipts_file": "/root/gamacua/demo/receipts.jsonl"
+ },
+ "steps": [
+  {
+   "step": "observe (before)",
+   "ok": true,
+   "changed": null,
+   "hash": ""
+  },
+  {
+   "step": "verify idle",
+   "ok": true,
+   "changed": null,
+   "hash": ""
+  },
+  {
+   "step": "observe window pass 1",
+   "ok": true,
+   "changed": true,
+   "hash": ""
+  },
+  {
+   "step": "click Confirm pass 1",
+   "ok": false,
+   "changed": true,
+   "hash": "c61c4c891438"
+  },
+  {
+   "step": "verify closed pass 1",
+   "ok": false,
+   "changed": false,
+   "hash": ""
+  },
+  {
+   "step": "observe window pass 2",
+   "ok": true,
+   "changed": true,
+   "hash": ""
+  },
+  {
+   "step": "click Confirm pass 2",
+   "ok": false,
+   "changed": true,
+   "hash": "b57a543296c0"
+  },
+  {
+   "step": "verify closed pass 2",
+   "ok": false,
+   "changed": false,
+   "hash": ""
+  },
+  {
+   "step": "observe window pass 3",
+   "ok": true,
+   "changed": true,
+   "hash": ""
+  },
+  {
+   "step": "click Confirm pass 3",
+   "ok": false,
+   "changed": true,
+   "hash": "a71f911abba6"
+  },
+  {
+   "step": "verify closed pass 3",
+   "ok": false,
+   "changed": false,
+   "hash": ""
+  }
+ ]
+}

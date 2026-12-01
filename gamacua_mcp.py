@@ -88,7 +88,7 @@ def observe(node):
     w = hc(node, "windows_json")
     text = ""
     if isinstance(t, dict):
-        text = (t.get("text") or t.get("out") or "")[:800]
+        text = (t.get("text") or t.get("ocr") or t.get("out") or "")[:800]
     return {
         "ok": True, "node": node,
         "shot_sha": meta.get("sha") or meta.get("md5") or sha(meta.get("size"), meta.get("ts")),

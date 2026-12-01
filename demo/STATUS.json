@@ -1,0 +1,11 @@
+{
+ "F0_hardening": {
+  "audit": "radi — /var/log/gama/hc_audit.jsonl (ts, peer, node, cmd, tok_ok, ok, ms)",
+  "path_deny": "radi — file_read /root/.ssh/id_rsa -> HC_PATH_DENY_V1",
+  "fail_closed": "kod ugradjen (daemon bez tokena odbija sve osim ping/who/caps)",
+  "doseg": "samo contabo (ostali cvorovi netaknuti)"
+ },
+ "bug_found_and_fixed": "click_text je pucao (ocr_boxes() bez png argumenta) — popravljeno",
+ "receipts": "hash lanac provjeren (r2.prev_hash == r1.hash)",
+ "blocked": "GUI klik u ovoj X sesiji bez window managera: Chrome uvijek na vrhu, wmctrl nema _NET_CLIENT_LIST"
+}
