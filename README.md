@@ -99,3 +99,13 @@ v0.1 — observe / click / type / verify / receipts working against the fleet (`
 Next: local set-of-marks fallback (no remote GPU), DPI/multi-monitor, replay compilation, audit report.
 
 MIT.
+
+## Links
+
+- Site — https://gamai.io
+- GitHub — https://github.com/gamai-io
+- Models and datasets — https://huggingface.co/BH-Language-AI
+- Writing — https://dev.to/renatoschustdot
+- X — https://x.com/gamai_io
+- LinkedIn — https://www.linkedin.com/company/gamai-io/
+- The receipt format and the benchmark for the same failure mode: https://github.com/gamai-io/crossnode-bench
