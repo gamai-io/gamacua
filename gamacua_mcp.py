@@ -82,8 +82,15 @@ def receipt(node, tool, args, before, after, changed, proof, verdict="ok"):
 def observe(node):
     """Vrati stanje ekrana: sha slike, dimenzije, OCR tekst (kratko) i naslove prozora."""
     meta = hc(node, "shot_meta")
-    if not meta.get("ok"):
-        return {"ok": False, "stage": "shot", "err": meta}
+    if not (isinstance(meta, dict) and meta.get("ok")):
+        # OBSERVE_FP_V1: čvor bez shot_meta (npr. podrum) → fingerprint iz OCR teksta
+        o = hc(node, "ocr_win")
+        boxes = (o.get("boxes") or []) if isinstance(o, dict) else []
+        txt = " ".join((b.get("text") or "") for b in boxes)
+        import hashlib as _hl
+        meta = {"ok": True, "via": "ocr_fingerprint",
+                "sha256": _hl.sha256((txt + "|" + str(len(boxes))).encode()).hexdigest(),
+                "size": None, "ocr_text": txt[:400]}
     t = hc(node, "ocr_fast")
     w = hc(node, "windows_json")
     text = ""

@@ -1,10 +1,10 @@
 {
  "summary": {
-  "node": "kuca",
+  "node": "podrum",
   "steps": 10,
-  "ok_steps": 10,
-  "changed_steps": 7,
-  "receipts": 6,
+  "ok_steps": 5,
+  "changed_steps": 0,
+  "receipts": 5,
   "scope": "samo Notepad i naš test tekst; bez korisničkih fajlova, naloga i internih sistema"
  },
  "steps": [
@@ -14,7 +14,7 @@
    "ok": true,
    "changed": null,
    "hash": "",
-   "note": "scale=[1.25, 1.25] sha=6f2479f7"
+   "note": "scale=None sha=e67d8a42"
   },
   {
    "n": 2,
@@ -27,65 +27,65 @@
   {
    "n": 3,
    "step": "window present",
-   "ok": true,
+   "ok": false,
    "changed": null,
    "hash": "",
-   "note": "19 prozora"
+   "note": "18 prozora"
   },
   {
    "n": 4,
    "step": "click label 'Datoteka'",
-   "ok": true,
-   "changed": true,
-   "hash": "bb02f0be13f6",
-   "note": "meni se otvorio"
+   "ok": false,
+   "changed": null,
+   "hash": "",
+   "note": ""
   },
   {
    "n": 5,
    "step": "key esc",
    "ok": true,
-   "changed": true,
-   "hash": "87ad9f76b7c3",
+   "changed": false,
+   "hash": "64cf74842356",
    "note": "meni zatvoren"
   },
   {
    "n": 6,
    "step": "type text",
    "ok": true,
-   "changed": true,
-   "hash": "25809ca8d661",
+   "changed": false,
+   "hash": "802f43bd9650",
    "note": "gamacua public demo 2026-12-02 1"
   },
   {
    "n": 7,
    "step": "verify text via OCR",
-   "ok": true,
-   "changed": true,
+   "ok": false,
+   "changed": false,
    "hash": "",
-   "note": "29 boxeva"
+   "note": "23 boxeva"
   },
   {
    "n": 8,
    "step": "key enter",
    "ok": true,
-   "changed": true,
-   "hash": "c9a16d795ee3",
+   "changed": false,
+   "hash": "50c294fa4c4b",
    "note": ""
   },
   {
    "n": 9,
    "step": "close notepad (alt+f4)",
-   "ok": true,
-   "changed": true,
-   "hash": "692cf1efede5",
+   "ok": false,
+   "changed": false,
+   "hash": "64ee22e42e8c",
    "note": "dijalog za čuvanje ako se pojavi"
   },
   {
    "n": 10,
    "step": "discard changes",
-   "ok": true,
-   "changed": true,
-   "hash": "ae60589f14af",
+   "ok": false,
+   "changed": false,
+   "hash": "09b6ad4ab761",
    "note": "neutralno: naš test tekst"
   }
  ]

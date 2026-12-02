@@ -1,0 +1,19 @@
+{
+  "node": "podrum (DESKTOP-B3MK39D)",
+  "date": "2026-12-02",
+  "daemon": "C:\\Users\\Korisnik\\gama_hc_daemon_win.py (stariji build, 42 komande)",
+  "fixed_today": {
+    "ocr": "OCR_INPROC_V1 — RapidOCR u procesu; prije: 'python' nije prepoznat → ocr nedostupan; sada 28–50 boxeva"
+  },
+  "demo_result": {
+    "steps_ok": 5, "steps_total": 10, "changed": 0,
+    "note": "svi koraci koji nisu uspjeli vratili su ok=false — nema lažnog uspjeha"
+  },
+  "blockers": [
+    "nema shot_meta → promjena se mjeri OCR fingerprintom (grubo)",
+    "nema focus po hwnd-u / DPI skaliranja (kuca v8 to ima)",
+    "type vrati ok ali tekst se ne pojavi → input ne dopire (isti razred kao kuca prije v8)",
+    "Notepad na podrumu je 'Notes' (Win11) — demo provjera naslova bila je na 'Blok za pisanje'"
+  ],
+  "next": "portovati v8 na podrumov daemon (changed proof, DPI, focus, per-command timeout) ili standardizovati sve Windows čvorove na jedan build"
+}
