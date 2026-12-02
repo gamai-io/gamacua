@@ -1,0 +1,92 @@
+{
+ "summary": {
+  "node": "kuca",
+  "steps": 10,
+  "ok_steps": 10,
+  "changed_steps": 7,
+  "receipts": 6,
+  "scope": "samo Notepad i naš test tekst; bez korisničkih fajlova, naloga i internih sistema"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "step": "observe (baseline)",
+   "ok": true,
+   "changed": null,
+   "hash": "",
+   "note": "scale=[1.25, 1.25] sha=6f2479f7"
+  },
+  {
+   "n": 2,
+   "step": "open notepad",
+   "ok": true,
+   "changed": null,
+   "hash": "",
+   "note": "neutralna aplikacija"
+  },
+  {
+   "n": 3,
+   "step": "window present",
+   "ok": true,
+   "changed": null,
+   "hash": "",
+   "note": "19 prozora"
+  },
+  {
+   "n": 4,
+   "step": "click label 'Datoteka'",
+   "ok": true,
+   "changed": true,
+   "hash": "bb02f0be13f6",
+   "note": "meni se otvorio"
+  },
+  {
+   "n": 5,
+   "step": "key esc",
+   "ok": true,
+   "changed": true,
+   "hash": "87ad9f76b7c3",
+   "note": "meni zatvoren"
+  },
+  {
+   "n": 6,
+   "step": "type text",
+   "ok": true,
+   "changed": true,
+   "hash": "25809ca8d661",
+   "note": "gamacua public demo 2026-12-02 1"
+  },
+  {
+   "n": 7,
+   "step": "verify text via OCR",
+   "ok": true,
+   "changed": true,
+   "hash": "",
+   "note": "29 boxeva"
+  },
+  {
+   "n": 8,
+   "step": "key enter",
+   "ok": true,
+   "changed": true,
+   "hash": "c9a16d795ee3",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "step": "close notepad (alt+f4)",
+   "ok": true,
+   "changed": true,
+   "hash": "692cf1efede5",
+   "note": "dijalog za čuvanje ako se pojavi"
+  },
+  {
+   "n": 10,
+   "step": "discard changes",
+   "ok": true,
+   "changed": true,
+   "hash": "ae60589f14af",
+   "note": "neutralno: naš test tekst"
+  }
+ ]
+}
