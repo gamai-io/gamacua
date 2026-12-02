@@ -175,6 +175,30 @@ def tap(node, x, y):
             "scaled": [int(round(x * sx)), int(round(y * sy))], "daemon": r}
 
 
+def click_text_ocr(node, text):
+    """Nađi tekst preko OCR-a na snimku, klikni centar (uz DPI skaliranje), vrati receipt."""
+    blocked = _require_actions()
+    if blocked:
+        return blocked
+    d = hc(node, "ocr_win")
+    boxes = (d.get("boxes") or []) if isinstance(d, dict) else []
+    needle = text.strip().lower()
+    hit = None
+    for b in boxes:
+        t = (b.get("text") or "").lower()
+        if needle and needle in t:
+            hit = b
+            break
+    if not hit:
+        return {"ok": False, "err": "tekst nije nadjen (ocr_win)", "target": text,
+                "boxes": len(boxes), "sample": [b.get("text") for b in boxes[:6]]}
+    x = float(hit.get("x", 0)) + float(hit.get("w", 0)) / 2.0
+    y = float(hit.get("y", 0)) + float(hit.get("h", 0)) / 2.0
+    r = tap(node, x, y)
+    r["matched"] = hit.get("text")
+    return r
+
+
 def verify(node, expect_text=None, wait_s=5):
     r = hc(node, f"wait_text {json.dumps(expect_text)}" if expect_text else "wait_idle")
     return {"ok": bool(r.get("ok")), "detail": str(r)[:300]}
@@ -219,6 +243,11 @@ def main():
     def cua_type(node: str, text: str) -> dict:
         """Type into the focused field and receipt it."""
         return type_into(node, text)
+
+    @mcp.tool()
+    def cua_click_label(node: str, text: str) -> dict:
+        """Find a visible label via Windows OCR, click its centre (DPI-scaled), receipt it."""
+        return click_text_ocr(node, text)
 
     @mcp.tool()
     def cua_tap(node: str, x: int, y: int) -> dict:

@@ -39,3 +39,19 @@ kod nas:  /root/gamaos/_xfer/gama_hc_daemon_win_7120_v5.py
 · uiact sa hwnd (sada radi preko "fokusirani prozor" u nekim slučajevima)
 · OCR koordinate unutar daemona (click_text) takođe treba skalirati prije klika
 ```
+
+## v8 — OCR u procesu (2.12.2026)
+```
+problem: OCR je išao kroz subprocess ('python' stub) → "timed out"; i 16 s hladnog starta
+fix:    OCR_INPROC_V1 — RapidOCR se učita jednom u daemonu, warmup thread na startu
+        fleet most: ocr/ocr_win/uiatree/uiact/screenshot → timeout 90 s (bilo 8 s)
+dokaz:  ocr_win → {"ok":true,"via":"rapidocr-inproc","boxes":27}
+        gamacua.click_label("Datoteka") → ok=true changed=true scaled=[729,251] receipt napisan
+```
+
+## Stanje verzija
+```
+kuca: C:\Users\Renato\gama_hc_daemon_7120.py = v8 (49.331 B) · backup .bak_20261202
+kod nas: /root/gamaos/_xfer/gama_hc_daemon_win_7120_v8.py
+fleet:  /root/gama_fleet_most.py (SLOW_CMD_V2: OCR/UIA 90 s)
+```
