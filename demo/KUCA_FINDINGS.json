@@ -1,0 +1,28 @@
+{
+ "ts": "2026-12-02T09:23:49Z",
+ "node": "kuca (RNT)",
+ "screen": "1536x864",
+ "session": "1 (console, user Renato)",
+ "works": [
+  "screenshot (816 KB, vidi se desktop)",
+  "windows list",
+  "uiatree (106 nodes)",
+  "shell"
+ ],
+ "does_not_work": [
+  "type — vraća ok:true, tekst se NE pojavi u Notepadu (screenshot prije/poslije isti dijalog)",
+  "tap x y — vraća ok:true, dijalog 'Aplikacija se ne može otvoriti' ostaje",
+  "uiact <ime> — 'element nije nadjen' jer targetira 'fokusirani prozor', a fokus se ne mijenja",
+  "focus <title> — 'nepoznata komanda' na hc-win-7"
+ ],
+ "evidence": [
+  "/tmp/hc_shots/kuca.png",
+  "/tmp/hc_shots/kuca4.png (isti dijalog nakon tap-a)"
+ ],
+ "conclusion": "percepcija radi, INPUT ne dopire do desktopa; daemon vraća ok bez efekta",
+ "next": [
+  "pokrenuti input kroz UIA InvokePattern sa tačnim hwnd-om (ne 'fokusirani prozor')",
+  "provjeriti integritet/sesiju: daemon vs desktop (elevated? locked?)",
+  "changed:false kad screenshot nije promijenjen"
+ ]
+}
