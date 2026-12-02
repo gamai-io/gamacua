@@ -1,0 +1,1 @@
+{"ts": "2026-12-02T09:35:05Z", "node": "kuca", "tool": "tap", "args_sha": "215640efd29da98e2eac4b9b630cbf55", "before_sha": "6a107da731ae571f647e88e12475abd5", "after_sha": "9dd7961b546427ef7ebc354b34ecbb30", "changed": true, "proof": {"daemon": true, "daemon_changed": true}, "verdict": "ok", "prev_hash": "", "hash": "2cbbadad8eb811c6741e864bb7247e21"}

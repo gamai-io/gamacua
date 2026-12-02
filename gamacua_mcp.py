@@ -89,8 +89,11 @@ def observe(node):
     text = ""
     if isinstance(t, dict):
         text = (t.get("text") or t.get("ocr") or t.get("out") or "")[:800]
+    sz = hc(node, "size")
+    scale = sz.get("scale") if isinstance(sz, dict) else None
     return {
-        "ok": True, "node": node,
+        "ok": True, "node": node, "scale": scale,
+        "physical": (sz.get("physical") if isinstance(sz, dict) else None),
         "shot_sha": meta.get("sha") or meta.get("md5") or sha(meta.get("size"), meta.get("ts")),
         "size": meta.get("size"), "ms": meta.get("ms"),
         "ocr": text,
@@ -145,6 +148,33 @@ def type_into(node, text):
     return {"ok": bool(r.get("ok")), "changed": changed, "receipt": rec, "daemon": r}
 
 
+def scale_of(node):
+    sz = hc(node, "size")
+    try:
+        sc = sz.get("scale") or [1.0, 1.0]
+        return float(sc[0]), float(sc[1])
+    except Exception:
+        return 1.0, 1.0
+
+
+def tap(node, x, y):
+    """Klik na koordinate IZ SNIMKA (skalira u fizičke piksele)."""
+    blocked = _require_actions()
+    if blocked:
+        return blocked
+    sx, sy = scale_of(node)
+    before = observe(node)
+    r = hc(node, f"tap {int(round(x * sx))} {int(round(y * sy))}")
+    after = observe(node)
+    changed = before.get("shot_sha") != after.get("shot_sha")
+    rec = receipt(node, "tap", {"x": x, "y": y, "scale": [sx, sy]},
+                  before.get("shot_sha"), after.get("shot_sha"), changed,
+                  {"daemon": r.get("ok"), "daemon_changed": r.get("changed")},
+                  "ok" if (r.get("ok") and changed) else "fail")
+    return {"ok": bool(r.get("ok")) and changed, "changed": changed, "receipt": rec,
+            "scaled": [int(round(x * sx)), int(round(y * sy))], "daemon": r}
+
+
 def verify(node, expect_text=None, wait_s=5):
     r = hc(node, f"wait_text {json.dumps(expect_text)}" if expect_text else "wait_idle")
     return {"ok": bool(r.get("ok")), "detail": str(r)[:300]}
@@ -189,6 +219,11 @@ def main():
     def cua_type(node: str, text: str) -> dict:
         """Type into the focused field and receipt it."""
         return type_into(node, text)
+
+    @mcp.tool()
+    def cua_tap(node: str, x: int, y: int) -> dict:
+        """Click at screenshot coordinates; DPI scaling is applied automatically."""
+        return tap(node, x, y)
 
     @mcp.tool()
     def cua_verify(node: str, expect_text: str = "", wait_s: int = 5) -> dict:
