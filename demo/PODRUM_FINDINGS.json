@@ -1,7 +1,7 @@
 {
-  "node": "podrum (DESKTOP-B3MK39D)",
+  "node": "windows-node-b",
   "date": "2026-12-02",
-  "daemon": "C:\\Users\\Korisnik\\gama_hc_daemon_win.py (stariji build, 42 komande)",
+  "daemon": "hc daemon (older build, 42 commands)",
   "fixed_today": {
     "ocr": "OCR_INPROC_V1 — RapidOCR u procesu; prije: 'python' nije prepoznat → ocr nedostupan; sada 28–50 boxeva"
   },
