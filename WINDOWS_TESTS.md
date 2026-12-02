@@ -2,7 +2,7 @@
 
 ## Šta je testirano
 ```
-kuća (RNT, 100.125.31.122)     daemon hc-win-7, 78 komandi
+windows-node-a (tailnet)     daemon hc-win, 78 commands
 server (WIN-K1RINMRQFL0)       daemon hc-1.0, 76 komandi
 ```
 
@@ -43,7 +43,7 @@ sesija            daemon je u session 2 (rdp-tcp#23, Active), ali desktop nije v
 ## Šta to znači
 ```
 GUI test se može uraditi samo na čvoru gdje je desktop VIDLJIV i otključan:
-  · dispecer (kad je korisnik za njim; sada offline)
+  · second windows node (offline at the time)
   · kuća (nakon restarta daemona i sa otključanim ekranom)
 
 Na serveru/kući u ovoj sesiji: mogu se testirati perceive (shot/uiatree/shell) i receipt lanac,
@@ -61,7 +61,7 @@ P1  watchdog koji restartuje daemon ako je "busy" duže od 60 s
 ## Kako ćemo testirati kad uslovi budu dobri
 ```
 1. otključan dispecer (korisnik prisutan) ili kuća sa vidljivim ekranom
-2. python3 /root/gamacua/demo_win.py --node <node>
+2. python3 demo_win.py --node <node>
    10 koraka: observe → open notepad → focus → type → verify (shot sha + uiatree value) → receipt
 3. rezultat: demo/receipts.jsonl + summary.json sa changed=true za svaki korak
 ```
