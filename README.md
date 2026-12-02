@@ -41,6 +41,38 @@ MCP client config (Claude Desktop / Cursor / any MCP host):
 }
 ```
 
+
+## Demo (real Windows desktop, 2 Dec 2026)
+
+`python3 demo_public.py --node kuca` — 10 steps, only Notepad and our own test text (no user files, no
+accounts, no internal systems):
+
+```
+ 1. observe (baseline)            ok   scale=[1.25,1.25]
+ 2. open notepad                  ok
+ 3. window present                ok   19 windows
+ 4. click label 'Datoteka'        ok   changed=true   ← OCR + DPI scaling + receipt
+ 5. key esc                       ok   changed=true
+ 6. type text                     ok   changed=true
+ 7. verify text via OCR           ok   found
+ 8. key enter                     ok   changed=true
+ 9. close notepad (alt+f4)        ok   changed=true
+10. discard changes              ok   changed=true
+```
+
+6 receipts, hash chain verified (`prev_hash` of each row equals `hash` of the previous one):
+
+```
+tap    changed=True 96fdd339→09a67782
+key    changed=True 143b6710→f064dab8
+type   changed=True 30cc2499→8fe43e93
+key    changed=True 54ed9438→1edc2f13
+key    changed=True 028af98d→93e0e85a
+tap    changed=True 63debd6c→ff42f62c
+```
+
+Artifacts: `demo/summary_public.json` and `demo/receipts_public.jsonl`.
+
 ## Receipts
 
 `~/.gamacua/receipts.jsonl`, one JSON object per action:
