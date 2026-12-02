@@ -1,0 +1,65 @@
+{
+ "summary": {
+  "node": "server",
+  "steps": 9,
+  "ok_steps": 8,
+  "changed_steps": 3,
+  "receipts": 9
+ },
+ "steps": [
+  {
+   "step": "observe (before)",
+   "ok": true,
+   "changed": false,
+   "hash": "a1de8d92cbe7"
+  },
+  {
+   "step": "windows listed",
+   "ok": true,
+   "changed": null,
+   "hash": "fd8b9d3e0144"
+  },
+  {
+   "step": "open notepad",
+   "ok": true,
+   "changed": null,
+   "hash": "35744bb12cc7"
+  },
+  {
+   "step": "wait_for_window",
+   "ok": true,
+   "changed": null,
+   "hash": "6229169dc321"
+  },
+  {
+   "step": "focus Notepad",
+   "ok": true,
+   "changed": null,
+   "hash": "e49b3d01916f"
+  },
+  {
+   "step": "type text",
+   "ok": true,
+   "changed": true,
+   "hash": "6ffc932e9e26"
+  },
+  {
+   "step": "verify screen changed",
+   "ok": true,
+   "changed": true,
+   "hash": "3c34d657b956"
+  },
+  {
+   "step": "verify via UIA",
+   "ok": false,
+   "changed": null,
+   "hash": "687d864d9f04"
+  },
+  {
+   "step": "shot after",
+   "ok": true,
+   "changed": true,
+   "hash": "8b73f53378ca"
+  }
+ ]
+}
