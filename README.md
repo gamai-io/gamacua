@@ -23,23 +23,26 @@ record changed, and the proof is written to an append-only receipt chain.
 
 ```bash
 pip install -e .
-export GAMA_HC_TOKEN="$(cat /root/.gama_hc_token)"      # or ~/.gama_hc_token
+export GAMA_HC_TOKEN="$(cat ~/.gama_hc_token)"            # or set it in the MCP config
 export GAMACUA_ALLOW_ACTIONS=1                            # read-only unless set
 ```
 
-MCP client config (Claude Desktop / Cursor / any MCP host):
+MCP client config (Claude Desktop / Cursor / any MCP host). `pip install -e .`
+installs a `gamacua` console script, so no absolute path is needed:
 
 ```json
 {
   "mcpServers": {
     "gamacua": {
-      "command": "python3",
-      "args": ["/root/gamacua/gamacua_mcp.py"],
+      "command": "gamacua",
       "env": { "GAMACUA_ALLOW_ACTIONS": "1" }
     }
   }
 }
 ```
+
+Without installing, point `python3` at the module inside the checkout:
+`"command": "python3", "args": ["-m", "gamacua_mcp"]` run from the repo root.
 
 
 ## Demo (real Windows desktop, 2 Dec 2026)

@@ -13,10 +13,11 @@ import os
 import pathlib
 import time
 
-os.environ.setdefault("GAMACUA_RECEIPTS", "/root/gamacua/demo/receipts_win.jsonl")
-pathlib.Path("/root/gamacua/demo").mkdir(parents=True, exist_ok=True)
+BASE = pathlib.Path(__file__).resolve().parent
+os.environ.setdefault("GAMACUA_RECEIPTS", str(BASE / "demo" / "receipts_win.jsonl"))
+(BASE / "demo").mkdir(parents=True, exist_ok=True)
 
-spec = importlib.util.spec_from_file_location("g", "/root/gamacua/gamacua_mcp.py")
+spec = importlib.util.spec_from_file_location("g", str(BASE / "gamacua_mcp.py"))
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
 
@@ -103,5 +104,5 @@ summary = {
     "changed_steps": sum(1 for s in steps if s["changed"]),
     "receipts": len(open(os.environ["GAMACUA_RECEIPTS"]).read().strip().splitlines()),
 }
-pathlib.Path("/root/gamacua/demo/summary_win.json").write_text(json.dumps({"summary": summary, "steps": steps}, indent=1))
+(BASE / "demo" / "summary_win.json").write_text(json.dumps({"summary": summary, "steps": steps}, indent=1))
 print("\nSUMMARY:", json.dumps(summary, ensure_ascii=False))

@@ -29,8 +29,8 @@ tap 5 5         → ok=false changed=false why=no_visual_change
 
 ## Fajlovi
 ```
-na kući:  C:\Users\Renato\gama_hc_daemon_7120.py (v5) · backup .bak_20261202
-path: internal build directory (not published)
+na kući:  %USERPROFILE%\gama_hc_daemon_7120.py (v5) · backup .bak_20261202
+kod nas:  _xfer/gama_hc_daemon_win_7120_v5.py   (repo-relative build dir)
 ```
 
 ## Još nije urađeno
@@ -51,7 +51,7 @@ dokaz:  ocr_win → {"ok":true,"via":"rapidocr-inproc","boxes":27}
 
 ## Stanje verzija
 ```
-node: deployed daemon = v8 · backup .bak_20261202
-path: internal build directory (not published)
-fleet bridge: (SLOW_CMD_V2: OCR/UIA 90 s)
+node:   %USERPROFILE%\gama_hc_daemon_7120.py = v8 (49.331 B) · backup .bak_20261202
+kod nas: _xfer/gama_hc_daemon_win_7120_v8.py
+fleet:  gama_fleet_most.py (SLOW_CMD_V2: OCR/UIA 90 s)
 ```

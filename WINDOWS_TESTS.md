@@ -2,13 +2,13 @@
 
 ## Šta je testirano
 ```
-windows-node-a (tailnet)     daemon hc-win, 78 commands
-server (WIN-K1RINMRQFL0)       daemon hc-1.0, 76 komandi
+windows-node-a (tailnet)       daemon hc-win, 78 commands
+windows-node-b (RDP host)      daemon hc-1.0, 76 komandi
 ```
 
 ## Rezultat po čvoru
 
-### kuća (RNT)
+### windows-node-a
 ```
 shot_meta        radi
 uiatree          radi — 106 čvorova sa imenima i rect
@@ -20,7 +20,7 @@ wait_idle        radi (2.286 ms)
 'start notepad'  → daemon ostao ZAGLAVLJEN u "busy" za sve naredne komande
 ```
 
-### server (WIN-K1RINMRQFL0)
+### windows-node-b
 ```
 shot_meta         radi, ali screenshot 9 KB (prazan/black) i sha se NE mijenja
 open notepad      radi ("Untitled - Notepad" u windows listi)
@@ -36,7 +36,7 @@ sesija            daemon je u session 2 (rdp-tcp#23, Active), ali desktop nije v
    Nema načina da se čvor sam oporavi; potreban je ručni restart.
 2. Akcije vraćaju ok:true i kada se ništa nije desilo (type u zaključanoj sesiji).
    To je TAČNO onaj problem koji gamacua treba da rješava — ali Windows daemon ga trenutno proizvodi.
-3. Nema pariteta komandi: kuća (hc-win-7) nema ocr/click_id/find/windows_json koje server ima.
+3. Nema pariteta komandi: windows-node-a (hc-win-7) nema ocr/click_id/find/windows_json koje windows-node-b ima.
 4. Screenshot u zaključanoj RDP sesiji je prazan (9 KB) → verifikacija nije moguća bez vidljivog desktopa.
 ```
 
@@ -44,9 +44,9 @@ sesija            daemon je u session 2 (rdp-tcp#23, Active), ali desktop nije v
 ```
 GUI test se može uraditi samo na čvoru gdje je desktop VIDLJIV i otključan:
   · second windows node (offline at the time)
-  · kuća (nakon restarta daemona i sa otključanim ekranom)
+  · windows-node-a (nakon restarta daemona i sa otključanim ekranom)
 
-Na serveru/kući u ovoj sesiji: mogu se testirati perceive (shot/uiatree/shell) i receipt lanac,
+Na windows-node-b / windows-node-a u ovoj sesiji: mogu se testirati perceive (shot/uiatree/shell) i receipt lanac,
 ali ne i klik/type sa dokazom efekta.
 ```
 
@@ -60,8 +60,8 @@ P1  watchdog koji restartuje daemon ako je "busy" duže od 60 s
 
 ## Kako ćemo testirati kad uslovi budu dobri
 ```
-1. otključan dispecer (korisnik prisutan) ili kuća sa vidljivim ekranom
-2. python3 demo_win.py --node <node>
+1. windows-node-c sa prisutnim korisnikom, ili windows-node-a sa vidljivim ekranom
+2. python3 demo_win.py --node <node>        (iz korijena repozitorija)
    10 koraka: observe → open notepad → focus → type → verify (shot sha + uiatree value) → receipt
 3. rezultat: demo/receipts.jsonl + summary.json sa changed=true za svaki korak
 ```

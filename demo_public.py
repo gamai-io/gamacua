@@ -11,11 +11,12 @@ import pathlib
 import time
 
 os.environ["GAMACUA_ALLOW_ACTIONS"] = "1"
-os.environ.setdefault("GAMACUA_RECEIPTS", "/root/gamacua/demo/receipts_public.jsonl")
-pathlib.Path("/root/gamacua/demo").mkdir(parents=True, exist_ok=True)
+BASE = pathlib.Path(__file__).resolve().parent
+os.environ.setdefault("GAMACUA_RECEIPTS", str(BASE / "demo" / "receipts_public.jsonl"))
+(BASE / "demo").mkdir(parents=True, exist_ok=True)
 pathlib.Path(os.environ["GAMACUA_RECEIPTS"]).unlink(missing_ok=True)
 
-spec = importlib.util.spec_from_file_location("g", "/root/gamacua/gamacua_mcp.py")
+spec = importlib.util.spec_from_file_location("g", str(BASE / "gamacua_mcp.py"))
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
 
@@ -97,6 +98,6 @@ summary = {
     "receipts": len(open(os.environ["GAMACUA_RECEIPTS"]).read().strip().splitlines()),
     "scope": "samo Notepad i naš test tekst; bez korisničkih fajlova, naloga i internih sistema",
 }
-pathlib.Path("/root/gamacua/demo/summary_public.json").write_text(
+(BASE / "demo" / "summary_public.json").write_text(
     json.dumps({"summary": summary, "steps": steps}, indent=1, ensure_ascii=False))
 print("\nSUMMARY:", json.dumps(summary, ensure_ascii=False))
