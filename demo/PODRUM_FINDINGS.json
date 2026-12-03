@@ -1,12 +1,14 @@
 {
-  "node": "windows-node-b",
+  "node": "windows-node-offline",
   "date": "2026-12-02",
   "daemon": "hc daemon (older build, 42 commands)",
   "fixed_today": {
     "ocr": "OCR_INPROC_V1 — RapidOCR u procesu; prije: 'python' nije prepoznat → ocr nedostupan; sada 28–50 boxeva"
   },
   "demo_result": {
-    "steps_ok": 5, "steps_total": 10, "changed": 0,
+    "steps_ok": 5,
+    "steps_total": 10,
+    "changed": 0,
     "note": "svi koraci koji nisu uspjeli vratili su ok=false — nema lažnog uspjeha"
   },
   "blockers": [
