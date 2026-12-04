@@ -1,5 +1,7 @@
 # gamacua — verified desktop actions, with a receipt for every click
 
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [![gamacua MCP server](https://glama.ai/mcp/servers/gamai-io/gamacua/badges/score.svg)](https://glama.ai/mcp/servers/gamai-io/gamacua)
 
 <!-- mcp-name: io.github.gamai-io/gamacua -->
