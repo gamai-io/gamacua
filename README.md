@@ -1,5 +1,9 @@
 # gamacua — verified desktop actions, with a receipt for every click
 
+[![gamacua MCP server](https://glama.ai/mcp/servers/gamai-io/gamacua/badges/score.svg)](https://glama.ai/mcp/servers/gamai-io/gamacua)
+
+<!-- mcp-name: io.github.gamai-io/gamacua -->
+
 An MCP server that drives a real desktop through our HC daemon and **proves** what happened: every action returns
 a hash-chained receipt with the screen state before and after, so "done" is a claim you can check offline.
 
