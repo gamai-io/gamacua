@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gamacua"
-version = "0.1.0"
+version = "0.1.4"
 description = "Verified desktop actions with a receipt for every click (MCP server over the HC daemon)"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.9"
-dependencies = ["mcp>=1.0"]
+dependencies = ["mcp>=1.0,<3"]
 
 [project.scripts]
 gamacua = "gamacua_mcp:main"

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "contract": "gamacua/0.1.4",
+  "name": "io.github.gamai-io/gamacua",
+  "version": "0.1.4",
+  "protocolVersion": "2025-06-18",
+  "transport": "stdio",
+  "tools_sha256": "31d47a1c8e3d073d66b68d43f8a495eb6ed671c5a294141cf8ef0b3fc24c3f24",
+  "tools": [
+    {
+      "name": "cua_observe",
+      "description": "Read screen state: screenshot sha, size, OCR text, window titles.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "default": "contabo",
+            "title": "Node",
+            "type": "string"
+          }
+        },
+        "title": "tool_cua_observeArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_click_text",
+      "description": "Click a visible label and return a signed receipt proving whether the screen changed.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_click_textArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_click_id",
+      "description": "Click a set-of-marks element id from a specific screenshot sha (refuses if stale).",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "element_id": {
+            "title": "Element Id",
+            "type": "integer"
+          },
+          "shot_sha": {
+            "title": "Shot Sha",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "element_id",
+          "shot_sha"
+        ],
+        "title": "tool_cua_click_idArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_type",
+      "description": "Type into the focused field and receipt it.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_typeArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_click_label",
+      "description": "Find a visible label via Windows OCR, click its centre (DPI-scaled), receipt it.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "node",
+          "text"
+        ],
+        "title": "tool_cua_click_labelArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_tap",
+      "description": "Click at screenshot coordinates; DPI scaling is applied automatically.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "x": {
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node",
+          "x",
+          "y"
+        ],
+        "title": "tool_cua_tapArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_verify",
+      "description": "Wait for text/idle and report whether the expected state appeared.",
+      "inputSchema": {
+        "properties": {
+          "node": {
+            "title": "Node",
+            "type": "string"
+          },
+          "expect_text": {
+            "default": "",
+            "title": "Expect Text",
+            "type": "string"
+          },
+          "wait_s": {
+            "default": 5,
+            "title": "Wait S",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "title": "tool_cua_verifyArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_receipts_tail",
+      "description": "Last receipts (hash-chained) for audit.",
+      "inputSchema": {
+        "properties": {
+          "n": {
+            "default": 5,
+            "title": "N",
+            "type": "integer"
+          }
+        },
+        "title": "tool_cua_receipts_tailArguments",
+        "type": "object"
+      }
+    },
+    {
+      "name": "cua_receipts_verify",
+      "description": "Verify the local receipt hash chain offline (no daemon, no token).",
+      "inputSchema": {
+        "properties": {},
+        "title": "tool_cua_receipts_verifyArguments",
+        "type": "object"
+      }
+    }
+  ]
+}

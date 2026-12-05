@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+include mcp_contract.json
+include DAEMON_CONTRACT.md DAEMON_V5.md WINDOWS_TESTS.md
+recursive-include tests *.py

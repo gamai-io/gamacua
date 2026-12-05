@@ -16,7 +16,52 @@ cua_click_id(node, element_id, sha)   → click a set-of-marks id, refuses if th
 cua_type(node, text)                  → type + receipt
 cua_verify(node, expect_text)         → wait for the expected state
 cua_receipts_tail(n)                  → last n receipts (hash chain)
+cua_receipts_verify()                 → offline chain check, no daemon needed
 ```
+
+## Contract
+
+`mcp_contract.json` is the machine-readable promise: server name, version, transport (`stdio`), and every tool with
+its JSON Schema input plus a `tools_sha256` over the canonical tool list. The file is generated from the same code
+that serves the tools, so it cannot drift:
+
+```bash
+gamacua --contract          # print the contract
+gamacua --write-contract    # regenerate mcp_contract.json
+gamacua --selftest          # {"ok": true, "tools": 9, "contract": "gamacua/0.1.4#…"}
+gamacua --version           # gamacua 0.1.4
+```
+
+`--selftest` speaks JSON-RPC to a fresh stdio server (`initialize`, `tools/list`), validates every input schema and
+compares it with the contract. It needs **no token, no HC daemon and no network**; a failing check exits `1`.
+
+### Three calls
+
+**1. A receipt with before/after state** — the action only counts if the screen sha changed:
+
+```json
+{"tool": "cua_click_label", "arguments": {"node": "kuca", "text": "Datoteka"}}
+→ {"ok": true, "changed": true, "matched": "Datoteka",
+   "receipt": {"tool": "tap", "before_sha": "c4f19beb…", "after_sha": "9b02c1d7…",
+               "changed": true, "verdict": "ok", "prev_hash": "…", "hash": "96fdd339…"}}
+```
+
+**2. The hash chain** — each receipt commits to the previous one, so history cannot be rewritten silently:
+
+```json
+{"tool": "cua_receipts_tail", "arguments": {"n": 2}}
+→ [{"tool": "tap", "prev_hash": "…", "hash": "96fdd339…"},
+   {"tool": "key", "prev_hash": "96fdd339…", "hash": "09a67782…"}]
+```
+
+**3. Verification** — recompute the whole chain offline (works without the HC daemon):
+
+```json
+{"tool": "cua_receipts_verify", "arguments": {}}
+→ {"ok": true, "count": 6, "broken_at": null, "head": "ff42f62c…", "file": "/root/.gamacua/receipts.jsonl"}
+```
+
+If anyone edits a receipt, the next line's `prev_hash` no longer matches and `broken_at` points at it.
 
 ## Why this exists
 
@@ -104,7 +149,8 @@ any earlier line and the chain breaks. `gama-mandate` is used when present to si
 
 ## Status
 
-v0.1 — observe / click / type / verify / receipts working against the fleet (`--selftest contabo`).
+v0.1.4 — observe / click / type / verify / receipts / offline chain verification working against the fleet;
+protocol-only `--selftest` and `mcp_contract.json` added.
 Next: local set-of-marks fallback (no remote GPU), DPI/multi-monitor, replay compilation, audit report.
 
 MIT.
