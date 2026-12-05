@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.2",
+  "name": "gamacua",
+  "display_name": "gamacua — verified desktop actions",
+  "version": "0.1.4",
+  "description": "Observe, click, type and verify on a desktop through an HC daemon. Every action returns a hash-chained receipt with before/after screen hashes, so \"done\" is checkable offline.",
+  "author": {"name": "GAMA TRADE d.o.o.", "url": "https://gamai.io"},
+  "homepage": "https://github.com/gamai-io/gamacua",
+  "license": "MIT",
+  "server": {
+    "type": "python",
+    "entry_point": "gamacua_mcp.py",
+    "mcp_config": {"command": "python3", "args": ["${__dirname}/gamacua_mcp.py"], "env": {"GAMA_HC_TOKEN": "${user_config.hc_token}", "GAMACUA_FLEET": "${user_config.fleet_url}"}}
+  },
+  "user_config": {
+    "hc_token": {"type": "string", "title": "HC daemon token", "sensitive": true, "required": true},
+    "fleet_url": {"type": "string", "title": "Fleet bridge URL", "default": "http://127.0.0.1:7200/fleet", "required": false}
+  }
+}
