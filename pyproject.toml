@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gamacua"
-version = "0.1.6"
+version = "0.1.7"
 description = "Verified desktop actions with a receipt for every click (MCP server over the HC daemon)"
 readme = "README.md"
 license = {text = "MIT"}

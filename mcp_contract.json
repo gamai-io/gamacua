@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "contract": "gamacua/0.1.6",
+  "contract": "gamacua/0.1.7",
   "name": "io.github.gamai-io/gamacua",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "protocolVersion": "2025-06-18",
   "transport": "stdio",
-  "tools_sha256": "59b8bdbbc2b336dcef6a9e03206084ef9c9b941957037762aadbdef0b9605f2e",
+  "tools_sha256": "5a0881099bc2778fa95c542507322303ec01d8bd797e372fe14278037c7cabd3",
   "tools": [
     {
       "name": "cua_observe",
@@ -119,7 +119,7 @@
     },
     {
       "name": "cua_click_label",
-      "description": "Locate a visible label with Windows OCR, click its centre (DPI-scaled) and write a receipt.\n\n    This changes the screen: it clicks. Use cua_observe first when you only need to read.\n    ",
+      "description": "Click a visible label found with Windows OCR (DPI-scaled) and write a receipt.\n\n    This changes the screen and appends to the receipt log: it is not a read. Use cua_observe\n    first when you only need to see the screen.\n    ",
       "inputSchema": {
         "properties": {
           "node": {

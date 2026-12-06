@@ -30,7 +30,7 @@ import threading
 import time
 import urllib.request
 
-__version__ = "0.1.6"
+__version__ = "0.1.7"
 SUPPORTED_PROTOCOL = "2025-06-18"  # stabilan ugovor; i mcp 1.x i 2.x ga prihvataju
 
 FLEET = os.environ.get("GAMACUA_FLEET", "http://127.0.0.1:7200/fleet")
@@ -288,9 +288,10 @@ def tool_cua_type(node: str, text: str) -> dict:
 
 
 def tool_cua_click_label(node: str, text: str) -> dict:
-    """Locate a visible label with Windows OCR, click its centre (DPI-scaled) and write a receipt.
+    """Click a visible label found with Windows OCR (DPI-scaled) and write a receipt.
 
-    This changes the screen: it clicks. Use cua_observe first when you only need to read.
+    This changes the screen and appends to the receipt log: it is not a read. Use cua_observe
+    first when you only need to see the screen.
     """
     return click_text_ocr(node, text)
 
