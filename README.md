@@ -1,7 +1,7 @@
 # gamacua — verified desktop actions, with a receipt for every click
 
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![M8ven Verified](https://m8ven.ai/badge/mcp/gamai-io-gamacua-dpfkz7)](https://m8ven.ai/mcp/gamai-io/gamacua)
+[![M8ven Verified](https://m8ven.ai/badge/mcp/gamai-io/gamacua?variant=verified)](https://m8ven.ai/mcp/gamai-io/gamacua)
 
 [![gamacua MCP server](https://glama.ai/mcp/servers/gamai-io/gamacua/badges/score.svg)](https://glama.ai/mcp/servers/gamai-io/gamacua)
 

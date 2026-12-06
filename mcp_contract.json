@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "contract": "gamacua/0.1.4",
+  "contract": "gamacua/0.1.6",
   "name": "io.github.gamai-io/gamacua",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "protocolVersion": "2025-06-18",
   "transport": "stdio",
-  "tools_sha256": "31d47a1c8e3d073d66b68d43f8a495eb6ed671c5a294141cf8ef0b3fc24c3f24",
+  "tools_sha256": "59b8bdbbc2b336dcef6a9e03206084ef9c9b941957037762aadbdef0b9605f2e",
   "tools": [
     {
       "name": "cua_observe",
@@ -20,6 +20,12 @@
         },
         "title": "tool_cua_observeArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
       }
     },
     {
@@ -42,6 +48,12 @@
         ],
         "title": "tool_cua_click_textArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -69,6 +81,12 @@
         ],
         "title": "tool_cua_click_idArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -91,11 +109,17 @@
         ],
         "title": "tool_cua_typeArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
       "name": "cua_click_label",
-      "description": "Find a visible label via Windows OCR, click its centre (DPI-scaled), receipt it.",
+      "description": "Locate a visible label with Windows OCR, click its centre (DPI-scaled) and write a receipt.\n\n    This changes the screen: it clicks. Use cua_observe first when you only need to read.\n    ",
       "inputSchema": {
         "properties": {
           "node": {
@@ -113,6 +137,12 @@
         ],
         "title": "tool_cua_click_labelArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -140,6 +170,12 @@
         ],
         "title": "tool_cua_tapArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -167,6 +203,12 @@
         ],
         "title": "tool_cua_verifyArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
       }
     },
     {
@@ -182,6 +224,12 @@
         },
         "title": "tool_cua_receipts_tailArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     },
     {
@@ -191,6 +239,12 @@
         "properties": {},
         "title": "tool_cua_receipts_verifyArguments",
         "type": "object"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
       }
     }
   ]

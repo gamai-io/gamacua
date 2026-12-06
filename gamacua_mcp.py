@@ -30,7 +30,7 @@ import threading
 import time
 import urllib.request
 
-__version__ = "0.1.4"
+__version__ = "0.1.6"
 SUPPORTED_PROTOCOL = "2025-06-18"  # stabilan ugovor; i mcp 1.x i 2.x ga prihvataju
 
 FLEET = os.environ.get("GAMACUA_FLEET", "http://127.0.0.1:7200/fleet")
@@ -288,7 +288,10 @@ def tool_cua_type(node: str, text: str) -> dict:
 
 
 def tool_cua_click_label(node: str, text: str) -> dict:
-    """Find a visible label via Windows OCR, click its centre (DPI-scaled), receipt it."""
+    """Locate a visible label with Windows OCR, click its centre (DPI-scaled) and write a receipt.
+
+    This changes the screen: it clicks. Use cua_observe first when you only need to read.
+    """
     return click_text_ocr(node, text)
 
 
@@ -310,6 +313,32 @@ def tool_cua_receipts_tail(n: int = 5) -> list:
 def tool_cua_receipts_verify() -> dict:
     """Verify the local receipt hash chain offline (no daemon, no token)."""
     return receipts_verify()
+
+
+# Every tool declares all four hints: OpenAI's directory rejects a tool that leaves any of
+# them out, and a host should be able to warn before a click lands on the desktop.
+TOOL_ANNOTATIONS = {
+    "cua_observe":         {"readOnlyHint": True,  "destructiveHint": False, "idempotentHint": True,  "openWorldHint": True},
+    "cua_click_text":      {"readOnlyHint": False, "destructiveHint": True,  "idempotentHint": False, "openWorldHint": True},
+    "cua_click_id":        {"readOnlyHint": False, "destructiveHint": True,  "idempotentHint": False, "openWorldHint": True},
+    "cua_type":            {"readOnlyHint": False, "destructiveHint": True,  "idempotentHint": False, "openWorldHint": True},
+    "cua_click_label":     {"readOnlyHint": False, "destructiveHint": True,  "idempotentHint": False, "openWorldHint": True},
+    "cua_tap":             {"readOnlyHint": False, "destructiveHint": True,  "idempotentHint": False, "openWorldHint": True},
+    "cua_verify":          {"readOnlyHint": True,  "destructiveHint": False, "idempotentHint": False, "openWorldHint": True},
+    "cua_receipts_tail":   {"readOnlyHint": True,  "destructiveHint": False, "idempotentHint": True,  "openWorldHint": False},
+    "cua_receipts_verify": {"readOnlyHint": True,  "destructiveHint": False, "idempotentHint": True,  "openWorldHint": False},
+}
+
+
+def tool_annotations(name: str):
+    hints = TOOL_ANNOTATIONS.get(name)
+    if not hints:
+        return None
+    try:
+        from mcp.types import ToolAnnotations
+        return ToolAnnotations(**hints)
+    except Exception:
+        return None
 
 
 TOOL_SPECS = [
@@ -350,7 +379,11 @@ def build_server():
     else:
         app = cls("gamacua", version=__version__)
     for spec in TOOL_SPECS:
-        app.add_tool(spec["handler"], name=spec["name"])
+        annotations = tool_annotations(spec["name"])
+        try:
+            app.add_tool(spec["handler"], name=spec["name"], annotations=annotations)
+        except TypeError:                      # older SDK: register, then leave hints out
+            app.add_tool(spec["handler"], name=spec["name"])
     return app
 
 
@@ -369,7 +402,11 @@ def build_contract():
     items = []
     for t in tools:
         name, desc, schema = _tool_fields(t)
-        items.append({"name": name, "description": desc, "inputSchema": schema})
+        item = {"name": name, "description": desc, "inputSchema": schema}
+        hints = TOOL_ANNOTATIONS.get(name)
+        if hints:
+            item["annotations"] = dict(hints)
+        items.append(item)
     canon = json.dumps(items, sort_keys=True, separators=(",", ":")).encode()
     return {
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",

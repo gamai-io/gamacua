@@ -103,3 +103,35 @@ def test_contract_schema():
     assert g.build_contract() == contract
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert f'version = "{g.__version__}"' in pyproject
+
+ALL_TOOLS = [
+    "cua_observe", "cua_click_text", "cua_click_id", "cua_type", "cua_click_label",
+    "cua_tap", "cua_verify", "cua_receipts_tail", "cua_receipts_verify",
+]
+
+
+def test_contract_lists_every_tool():
+    """Every advertised tool is named here, so a rename cannot slip past the contract."""
+    import gamacua_mcp as m
+    contract = m.build_contract()
+    names = [t["name"] for t in contract["tools"]]
+    assert names == ALL_TOOLS
+
+
+def test_every_tool_declares_all_four_hints():
+    """OpenAI's directory rejects a tool with a missing hint; hosts need them to warn."""
+    import gamacua_mcp as m
+    contract = m.build_contract()
+    for tool in contract["tools"]:
+        hints = tool.get("annotations") or {}
+        for key in ("readOnlyHint", "destructiveHint", "idempotentHint", "openWorldHint"):
+            assert isinstance(hints.get(key), bool), (tool["name"], key)
+
+
+def test_mutating_tools_are_not_marked_read_only():
+    """cua_click_label clicks; the description and the hints must both say so."""
+    import gamacua_mcp as m
+    contract = {t["name"]: t for t in m.build_contract()["tools"]}
+    for name in ("cua_click_text", "cua_click_id", "cua_click_label", "cua_tap", "cua_type"):
+        assert contract[name]["annotations"]["readOnlyHint"] is False, name
+        assert "click" in contract[name]["description"].lower() or "type" in contract[name]["description"].lower(), name
