@@ -165,3 +165,27 @@ MIT.
 - X — https://x.com/gamai_io
 - LinkedIn — https://www.linkedin.com/company/gamai-io/
 - The receipt format and the benchmark for the same failure mode: https://github.com/gamai-io/crossnode-bench
+
+## Examples
+
+**1. Click by text and get a receipt**
+
+```bash
+printf '%s\n' '{"cmd":"click_text","args":{"text":"Save","snapshot":true}}' | gamacua
+# {"ok":true,"data":{"sha_before":"...","sha_after":"...","hash":"..."}}
+```
+
+**2. Verify the chain offline**
+
+```bash
+gamacua --selftest        # 9 tools, contract hash, no token needed
+```
+
+**3. Use it from an MCP client**
+
+```json
+{"mcpServers": {"gamacua": {"command": "gamacua"}}}
+```
+
+The client calls `cua_observe`, `cua_click_text`, `cua_type`; every call returns the
+before/after screen hash, so a reviewer can tell what changed without a video.
