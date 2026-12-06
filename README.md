@@ -170,16 +170,26 @@ MIT.
 
 **1. Click by text and get a receipt**
 
-```bash
-printf '%s\n' '{"cmd":"click_text","args":{"text":"Save","snapshot":true}}' | gamacua
-# {"ok":true,"data":{"sha_before":"...","sha_after":"...","hash":"..."}}
+```python
+import gamacua_mcp as m
+m.ALLOW = True                      # or GAMACUA_ALLOW_ACTIONS=1 in the environment
+print(m.click_text("dispecer", "Save"))
+# {"ok": true, "changed": true,
+#  "receipt": {"tool": "click_text", "before_sha": "...", "after_sha": "...",
+#              "changed": true, "prev_hash": "...", "hash": "..."}}
 ```
 
-**2. Verify the chain offline**
+`changed` is the honest part: it is `false` when the screen hash did not move, which is
+exactly the case a log-only system reports as success.
 
-```bash
-gamacua --selftest        # 9 tools, contract hash, no token needed
+**2. Read the chain**
+
+```python
+import gamacua_mcp as m
+print([r["hash"][:12] for r in m.receipts_tail(5)])
 ```
+
+Each record carries `prev_hash`, so the tail is a hash chain; a missing link is visible.
 
 **3. Use it from an MCP client**
 
@@ -187,5 +197,5 @@ gamacua --selftest        # 9 tools, contract hash, no token needed
 {"mcpServers": {"gamacua": {"command": "gamacua"}}}
 ```
 
-The client calls `cua_observe`, `cua_click_text`, `cua_type`; every call returns the
-before/after screen hash, so a reviewer can tell what changed without a video.
+The client calls `cua_observe`, `cua_click_text`, `cua_type`; observation works without any
+token, and actions stay off until `GAMACUA_ALLOW_ACTIONS=1`.
