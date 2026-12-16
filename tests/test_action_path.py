@@ -106,3 +106,28 @@ def test_actions_are_refused_unless_enabled(monkeypatch, tmp_path):
     assert out["ok"] is False
     assert "GAMACUA_ALLOW_ACTIONS" in out["err"]
     assert not (tmp_path / "r.jsonl").exists(), "odbijen poziv ne smije pisati receipt"
+
+
+def test_tap_scales_image_coordinates_to_physical(monkeypatch, tmp_path):
+    """Koordinata iz snimka mora otići daemonu u fizičkim pikselima (DPI 125 %)."""
+    seen = {}
+
+    class Scaled(FakeHC):
+        def __call__(self, node, cmd, timeout=60):
+            if cmd == "size":
+                return {"ok": True, "scale": [1.25, 1.25], "physical": [2400, 1350]}
+            if cmd.startswith("tap "):
+                seen["tap"] = cmd
+                self.clicked = True
+                return {"ok": True, "changed": True}
+            return super().__call__(node, cmd, timeout)
+
+    fake = Scaled()
+    monkeypatch.setattr(g, "hc", fake)
+    monkeypatch.setattr(g, "RECEIPTS", tmp_path / "r.jsonl")
+    monkeypatch.setattr(g, "ALLOW", True)
+    monkeypatch.setattr(g.time, "sleep", lambda *_: None)
+    out = g.tap("server", 1000, 600)
+    assert seen.get("tap") == "tap 1250 750", seen
+    assert out["scaled"] == [1250, 750]
+    assert out["receipt"]["args_sha"] and g.receipts_verify()["ok"] is True
