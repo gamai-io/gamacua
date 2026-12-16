@@ -29,8 +29,8 @@ that serves the tools, so it cannot drift:
 ```bash
 gamacua --contract          # print the contract
 gamacua --write-contract    # regenerate mcp_contract.json
-gamacua --selftest          # {"ok": true, "tools": 9, "contract": "gamacua/0.1.4#…"}
-gamacua --version           # gamacua 0.1.4
+gamacua --selftest          # {"ok": true, "tools": 9, "contract": "gamacua/0.1.8#…"}
+gamacua --version           # gamacua 0.1.8
 ```
 
 `--selftest` speaks JSON-RPC to a fresh stdio server (`initialize`, `tools/list`), validates every input schema and
@@ -150,8 +150,9 @@ any earlier line and the chain breaks. `gama-mandate` is used when present to si
 
 ## Status
 
-v0.1.4 — observe / click / type / verify / receipts / offline chain verification working against the fleet;
-protocol-only `--selftest` and `mcp_contract.json` added.
+v0.1.8 — observe / click / click_text / click_id / click_label / type / tap / verify / receipts / offline chain
+verification; protocol-only `--selftest` and `mcp_contract.json` (generated from the same code that serves the tools);
+action path covered by a test that runs without a daemon (receipt written, chain verified, tamper detected).
 Next: local set-of-marks fallback (no remote GPU), DPI/multi-monitor, replay compilation, audit report.
 
 MIT.

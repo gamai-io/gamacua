@@ -30,7 +30,7 @@ import threading
 import time
 import urllib.request
 
-__version__ = "0.1.7"
+__version__ = "0.1.8"
 SUPPORTED_PROTOCOL = "2025-06-18"  # stabilan ugovor; i mcp 1.x i 2.x ga prihvataju
 
 FLEET = os.environ.get("GAMACUA_FLEET", "http://127.0.0.1:7200/fleet")
@@ -73,6 +73,19 @@ def sha(*parts):
     return h.hexdigest()[:32]
 
 
+def _changed(before, after):
+    """True/False samo kad su oba stanja poznata; inače None — receipt ne smije izmišljati promjenu."""
+    if not before or not after:
+        return None
+    return before != after
+
+
+def _verdict(ok, changed):
+    if not ok:
+        return "fail"
+    return "ok" if changed is True else ("no_state" if changed is None else "ok")
+
+
 def receipt(node, tool, args, before, after, changed, proof, verdict="ok"):
     RECEIPTS.parent.mkdir(parents=True, exist_ok=True)
     prev = ""
@@ -85,7 +98,7 @@ def receipt(node, tool, args, before, after, changed, proof, verdict="ok"):
     rec = {
         "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "node": node, "tool": tool, "args_sha": sha(tool, json.dumps(args, sort_keys=True)),
-        "before_sha": before, "after_sha": after, "changed": bool(changed),
+        "before_sha": before, "after_sha": after, "changed": changed,
         "proof": proof, "verdict": verdict, "prev_hash": prev,
     }
     rec["hash"] = sha(rec["ts"], rec["node"], rec["tool"], rec["args_sha"], rec["before_sha"],
@@ -124,7 +137,10 @@ def observe(node):
     return {
         "ok": True, "node": node, "scale": scale,
         "physical": (sz.get("physical") if isinstance(sz, dict) else None),
-        "shot_sha": meta.get("sha") or meta.get("md5") or sha(meta.get("size"), meta.get("ts")),
+        # STATE_HASH_V2: čvorovi ne vraćaju isto polje — contabo/server daju `sha256`, linux3 `sha`.
+        # Ranije se čitalo samo `sha`, pa je fallback bio sha(size, ts): pošto se `ts` mijenja svaki poziv,
+        # receipt je tvrdio `changed: true` i kad se ništa nije promijenilo. Ako hasha nema, vraćamo None.
+        "shot_sha": meta.get("sha256") or meta.get("sha") or meta.get("md5"),
         "size": meta.get("size"), "ms": meta.get("ms"),
         "ocr": text,
         "windows": (w.get("windows") or w.get("out") or [])[:6] if isinstance(w, dict) else [],
@@ -145,9 +161,9 @@ def click_text(node, text):
     r = hc(node, f"click_text {json.dumps(text)}")
     time.sleep(0.8)
     after = observe(node)
-    changed = before.get("shot_sha") != after.get("shot_sha")
+    changed = _changed(before.get("shot_sha"), after.get("shot_sha"))
     rec = receipt(node, "click_text", {"text": text}, before.get("shot_sha"), after.get("shot_sha"), changed,
-                  {"daemon": r.get("ok"), "detail": str(r)[:200]}, "ok" if r.get("ok") else "fail")
+                  {"daemon": r.get("ok"), "detail": str(r)[:200]}, _verdict(bool(r.get("ok")), changed))
     return {"ok": bool(r.get("ok")), "changed": changed, "receipt": rec, "daemon": r}
 
 
@@ -158,9 +174,9 @@ def click_id(node, element_id, shot_sha):
     r = hc(node, f"click_id {element_id} {shot_sha}")
     time.sleep(0.8)
     after = observe(node)
-    changed = after.get("shot_sha") != shot_sha
+    changed = _changed(shot_sha, after.get("shot_sha"))
     rec = receipt(node, "click_id", {"id": element_id}, shot_sha, after.get("shot_sha"), changed,
-                  {"daemon": r.get("ok")}, "ok" if r.get("ok") else "fail")
+                  {"daemon": r.get("ok")}, _verdict(bool(r.get("ok")), changed))
     return {"ok": bool(r.get("ok")), "changed": changed, "receipt": rec, "daemon": r}
 
 
@@ -172,9 +188,9 @@ def type_into(node, text):
     r = hc(node, f"type_into {json.dumps(text)}")
     time.sleep(0.5)
     after = observe(node)
-    changed = before.get("shot_sha") != after.get("shot_sha")
+    changed = _changed(before.get("shot_sha"), after.get("shot_sha"))
     rec = receipt(node, "type_into", {"len": len(text)}, before.get("shot_sha"), after.get("shot_sha"), changed,
-                  {"daemon": r.get("ok")}, "ok" if r.get("ok") else "fail")
+                  {"daemon": r.get("ok")}, _verdict(bool(r.get("ok")), changed))
     return {"ok": bool(r.get("ok")), "changed": changed, "receipt": rec, "daemon": r}
 
 
@@ -196,11 +212,11 @@ def tap(node, x, y):
     before = observe(node)
     r = hc(node, f"tap {int(round(x * sx))} {int(round(y * sy))}")
     after = observe(node)
-    changed = before.get("shot_sha") != after.get("shot_sha")
+    changed = _changed(before.get("shot_sha"), after.get("shot_sha"))
     rec = receipt(node, "tap", {"x": x, "y": y, "scale": [sx, sy]},
                   before.get("shot_sha"), after.get("shot_sha"), changed,
                   {"daemon": r.get("ok"), "daemon_changed": r.get("changed")},
-                  "ok" if (r.get("ok") and changed) else "fail")
+                  "ok" if (bool(r.get("ok")) and changed is True) else ("no_state" if changed is None else "fail"))
     return {"ok": bool(r.get("ok")) and changed, "changed": changed, "receipt": rec,
             "scaled": [int(round(x * sx)), int(round(y * sy))], "daemon": r}
 

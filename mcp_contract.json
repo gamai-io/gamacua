@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "contract": "gamacua/0.1.7",
+  "contract": "gamacua/0.1.8",
   "name": "io.github.gamai-io/gamacua",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "protocolVersion": "2025-06-18",
   "transport": "stdio",
   "tools_sha256": "5a0881099bc2778fa95c542507322303ec01d8bd797e372fe14278037c7cabd3",
