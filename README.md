@@ -1,5 +1,8 @@
 # gamacua — verified desktop actions, with a receipt for every click
 
+> **Moved:** development continues in the unified repo **[gamai-io/gama-cua](https://github.com/gamai-io/gama-cua)** — HC/2 daemon (`hc2`) + this MCP server (now v1.0.0 with 12 tools, `cua_evidence`, NOCA-inspired controls) + ScreenSpot-Pro grounding evidence + one protocol (`PROTOCOL.md`).
+> This repository stays online for `pip install gamacua` 0.1.8 and the MCP registry entry `io.github.gamai-io/gamacua`.
+
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![M8ven Verified](https://m8ven.ai/badge/mcp/gamai-io/gamacua?variant=verified)](https://m8ven.ai/mcp/gamai-io/gamacua)
 
